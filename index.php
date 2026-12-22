@@ -1,3 +1,9 @@
+<?php
+include 'koneksi.php';
+
+$data = mysqli_query($koneksi, "SELECT * FROM barang ORDER BY id DESC");
+$total = mysqli_num_rows($data);
+?>
 <!DOCTYPE html>
 <html lang="id">
 
@@ -18,13 +24,15 @@
 <main class="container">
     <section class="card">
         <h2>Tambah barang</2>
-            <form>
-                <div class="form-group">
-                    <input type="text" placeholder="nama barang">
-                    <input type="number" placeholder="stok">
-                    <input type="number" placeholder="harga">
+            <form method="POST" action="tambah.php">
+                <input type="text" name="nama_barang" placeholder="Nama barang" required>
+
+                <input type="number" name="stok" placeholder="Stok" required>
+
+                <input type="number" name="harga" placeholder="Harga" required>
                 </div>
-                <button type="button">+tambah barang </button>
+
+                <button type="submit" name="tambah">+ Tambah Barang</button>
             </form>
     </section>
     <section class="card">
@@ -44,40 +52,25 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>pensil</td>
-                        <td>50</td>
-                        <td>rp 2.000</td>
-                        <td>
-                            <button class="edit">Edit</button>
-                            <button class="delete">hapus</button>
-                        </td>
-                    </tr>
-                    <td>2</td>
-                    <td>buku tulis</td>
-                    <td>30</td>
-                    <td>rp 5.000</td>
-                    <td>
-                        <button class="edit">edit</button>
-                        <button class="delete">hapus</button>
-                    </td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>penghapus</td>
-                        <td>40</td>
-                        <td>rp 1.000</td>
-                        <td>
-                            <button class="edit">edit</button>
-                            <button class="delete">hapus</button>
-                        </td>
-                    </tr>
-
+                    <?php
+                    $no = 1;
+                    while ($barang = mysqli_fetch_assoc($data)) {
+                    ?>
+                        <tr>
+                            <td><?= $no++; ?></td>
+                            <td><?= htmlspecialchars($barang['nama_barang']); ?></td>
+                            <td><?= $barang['stok']; ?></td>
+                            <td>Rp <?= number_format($barang['harga'], 0, ',', '.'); ?></td>
+                            <td>
+                                <button class="edit">Edit</button>
+                                <button class="delete">Hapus</button>
+                            </td>
+                        </tr>
+                    <?php } ?>
                 </tbody>
             </table>
         </div>
-        <p class="total">total barang :3</p>
+        <p class="total">total barang: <?= $total; ?></p>
     </section>
 
 </main>
@@ -86,4 +79,5 @@
 
 </footer>
 </body>
+
 </html>
