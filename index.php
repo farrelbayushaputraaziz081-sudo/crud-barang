@@ -62,7 +62,7 @@ $total = mysqli_num_rows($data);
                             <td><?= $barang['stok']; ?></td>
                             <td>Rp <?= number_format($barang['harga'], 0, ',', '.'); ?></td>
                             <td>
-                                <button class="edit">Edit</button>
+                                <a class="edit" href="edit.php?id=<?= $barang['id']; ?>">edit</a>
                                 <button class="delete">Hapus</button>
                             </td>
                         </tr>
